@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Menu, X, Snowflake, Cpu, Trophy, Music2, Instagram, Youtube, Send, CheckCircle2, Users, Layers3, Sparkles } from 'lucide-react';
 
 const API = import.meta.env.VITE_API_BASE || 'http://127.0.0.1:8000/api';
@@ -49,7 +49,7 @@ function App(){
       <a className="brand" href="#home" onClick={closeMenu}><span className="brand-mark"><Snowflake size={21}/></span><span>SNOWFLAKE<span className="brand-dot">.</span></span></a>
       <button className="menu-toggle" onClick={()=>setMenu(!menu)} aria-label="Toggle menu">{menu?<X/>:<Menu/>}</button>
       <div className={`nav-links ${menu?'open':''}`}>
-        <a href="#divisions" onClick={closeMenu}>Divisions</a><a href="#about" onClick={closeMenu}>About</a><a href="#leadership" onClick={closeMenu}>Leadership</a><a href="#records" onClick={closeMenu}>Records</a>
+        <a href="#divisions" onClick={closeMenu}>Divisions</a><a href="#about" onClick={closeMenu}>About</a><a href="#leadership" onClick={closeMenu}>Leadership</a><a href="#records" onClick={closeMenu}>Records</a><a href="#grocery" onClick={closeMenu}>Grocery</a>
         <a className="nav-cta" href="#contact" onClick={closeMenu}>Get in touch <ArrowUpRight size={16}/></a>
       </div>
     </nav></header>
@@ -87,13 +87,60 @@ function App(){
 
       <section className="records section" id="records"><div className="container records-grid">
         <div className="records-copy"><div className="kicker">04 / SNOWFLAKE MUSIC</div><div className="label-pill"><Music2 size={14}/> THE RECORD LABEL</div><h2>Sound has<br/>a <em>home.</em></h2><h3>{data.label}</h3><p>Snowflake Music is the company's music division, with Snowflake Records as its record label â€” supporting artists and bringing creative work to audiences.</p><a href="#contact" className="button button-light">Work with the label <ArrowUpRight size={17}/></a></div>
-        <div className="artist-panel"><div className="artist-panel-top"><span>ON THE ROSTER</span><span>SNOWFLAKE RECORDS / 001</span></div><div className="group-name">{data.group.name}<span>Â®</span></div><p className="group-desc">{data.group.description}</p><div className="artist-list">{data.group.artists.map((a,i)=><div className="artist" key={a}><span className="artist-index">0{i+1}</span><strong>{a}</strong><span className="artist-type">ARTIST</span></div>)}</div><div className="roster-foot"><span><Users size={15}/> FOUR ARTISTS</span><span>WATER BENDERS</span></div></div>
+        <div className="artist-panel"><div className="artist-panel-top"><span>ON THE ROSTER</span><span>SNOWFLAKE RECORDS / 001</span></div><div className="group-name">{data.group.name}<span>Â®</span></div><p className="group-desc">{data.group.description}</p><div className="artist-list">{data.group.artists.map((a,i)=><div className="artist" key={a}><span className="artist-index">0{i+1}</span><strong>{a}</strong><span className="artist-type">ARTIST</span></div>)}</div><div className="roster-foot"><span><Users size={15}/> FOUR ARTISTS</span><span>WATER BENDERS</span></div>
+          <a className="water-benders-link" href="https://youtube.com/@waterbenders-v3x?si=He-iAn07GKz80QoS" target="_blank" rel="noreferrer">
+            Watch Water Benders on YouTube <ArrowUpRight size={17}/>
+          </a>
+        </div>
       </div></section>
+
+      <section className="grocery-section section" id="grocery">
+        <div className="container grocery-grid">
+          <div className="grocery-copy">
+            <div className="kicker">05 / SNOFLAKE GROCERY</div>
+            <h2>Everyday groceries.<br/><em>Delivered.</em></h2>
+            <p>
+              Snoflake Grocery makes everyday shopping easier. Browse groceries,
+              place your order and get your items delivered to your doorstep.
+            </p>
+            <p className="grocery-location">Proudly serving Machakos.</p>
+          </div>
+
+          <div className="grocery-access">
+            <div className="grocery-access-heading">
+              <span>SHOP WITH SNOFLAKE</span>
+              <span>GROCERY DELIVERY</span>
+            </div>
+
+            <a className="grocery-link" href="https://expo.dev/accounts/snowflake-2k/projects/mobile/builds/c38bba69-4872-4916-9da1-ccc05c58ed0e" target="_blank" rel="noreferrer">
+              <span className="grocery-link-icon">01</span>
+              <span className="grocery-link-text">
+                <strong>Download Android App</strong>
+                <small>Install the Snoflake app on your Android phone.</small>
+              </span>
+              <ArrowUpRight size={21}/>
+            </a>
+
+            <a className="grocery-link" href="https://snoflake-web.onrender.com" target="_blank" rel="noreferrer">
+              <span className="grocery-link-icon">02</span>
+              <span className="grocery-link-text">
+                <strong>Open Grocery Web App</strong>
+                <small>Shop directly from your browser.</small>
+              </span>
+              <ArrowUpRight size={21}/>
+            </a>
+
+            <div className="grocery-access-footer">
+              SNOFLAKE GROCERY · SIMPLE SHOPPING, DELIVERED
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="contact section" id="contact">
         <div className="container contact-grid">
           <div className="contact-details">
-            <div className="kicker">05 / START A CONVERSATION</div>
+            <div className="kicker">06 / START A CONVERSATION</div>
             <h2>Let's make<br/><em>something happen.</em></h2>
             <p className="contact-copy">
               For partnerships, enquiries, collaborations or general information,

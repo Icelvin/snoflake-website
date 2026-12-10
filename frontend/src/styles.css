@@ -56,3 +56,153 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Snoflake Grocery section */
+.grocery-section {
+  background: #eaf0f8;
+  color: #101827;
+  padding: 110px 0;
+}
+
+.grocery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.grocery-copy .kicker {
+  color: #526b8b;
+}
+
+.grocery-copy h2 {
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  margin: 24px 0;
+}
+
+.grocery-copy h2 em {
+  color: #557eae;
+  font-style: normal;
+}
+
+.grocery-copy p {
+  color: #536176;
+  line-height: 1.8;
+  max-width: 490px;
+}
+
+.grocery-copy .grocery-location {
+  color: #263d5c;
+  font-weight: 700;
+  margin-top: 22px;
+}
+
+.grocery-access {
+  background: #101827;
+  color: #fff;
+  padding: 30px;
+  border-radius: 5px;
+}
+
+.grocery-access-heading,
+.grocery-access-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #a8bad1;
+  font-size: 10px;
+  letter-spacing: .12em;
+  font-weight: 700;
+}
+
+.grocery-link {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 25px 0;
+  border-bottom: 1px solid rgba(255,255,255,.16);
+  color: #fff;
+  text-decoration: none;
+  transition: color .2s ease, transform .2s ease;
+}
+
+.grocery-link:hover {
+  color: #9bc5ff;
+  transform: translateX(4px);
+}
+
+.grocery-link-icon {
+  color: #9bc5ff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.grocery-link-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.grocery-link-text strong {
+  font-size: 17px;
+}
+
+.grocery-link-text small {
+  color: #a8b2c3;
+  line-height: 1.5;
+}
+
+.grocery-access-footer {
+  margin-top: 24px;
+  font-size: 9px;
+}
+
+.water-benders-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 17px;
+  border-top: 1px solid rgba(255,255,255,.15);
+  color: #9bc5ff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.water-benders-link:hover {
+  color: #fff;
+}
+
+@media (max-width: 800px) {
+  .grocery-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .grocery-section {
+    padding: 80px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .grocery-access {
+    padding: 22px 18px;
+  }
+
+  .grocery-link {
+    gap: 12px;
+  }
+
+  .grocery-link-text strong {
+    font-size: 15px;
+  }
+
+  .grocery-access-heading {
+    font-size: 8px;
+  }
+}
