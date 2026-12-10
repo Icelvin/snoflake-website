@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Menu, X, Snowflake, Cpu, Trophy, Music2, Instagram, Youtube, Send, CheckCircle2, Users, Layers3, Sparkles } from 'lucide-react';
 
 const API = import.meta.env.VITE_API_BASE || 'http://127.0.0.1:8000/api';
@@ -39,7 +39,7 @@ function App(){
       const res=await fetch(API+'/enquiries/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(form)});
       const body=await res.json();
       if(!res.ok) throw new Error(body.message?.[0] || body.email?.[0] || body.detail || 'Could not send your enquiry.');
-      setStatus('Thanks — your enquiry has been received.'); setForm({name:'',email:'',department:'',message:''});
+      setStatus('Thanks â€” your enquiry has been received.'); setForm({name:'',email:'',department:'',message:''});
     }catch(err){setStatus(err.message==='Failed to fetch'?'The contact service is unavailable. Please try again later.':err.message);}
     finally{setSending(false);}
   }
@@ -60,7 +60,7 @@ function App(){
           <div className="eyebrow"><span className="eyebrow-line"></span> INDEPENDENT. MULTIDISCIPLINARY. FORWARD-THINKING.</div>
           <h1>Different worlds.<br/><span>One vision.</span></h1>
           <p className="hero-copy">{data.tagline}</p>
-          <div className="hero-actions"><a className="button button-light" href="#divisions">Explore Snowflake <ArrowUpRight size={17}/></a><a className="text-link" href="#about">Discover who we are <span>↗</span></a></div>
+          <div className="hero-actions"><a className="button button-light" href="#divisions">Explore Snowflake <ArrowUpRight size={17}/></a><a className="text-link" href="#about">Discover who we are <span>â†—</span></a></div>
           <div className="hero-bottom"><span>TECHNOLOGY</span><i></i><span>FOOTBALL</span><i></i><span>MUSIC & CULTURE</span></div>
         </div>
         <div className="hero-orbit orbit-one"></div><div className="hero-orbit orbit-two"></div>
@@ -82,27 +82,93 @@ function App(){
 
       <section className="leadership section" id="leadership"><div className="container">
         <div className="section-head"><div><div className="kicker">03 / THE PEOPLE</div><h2>Leadership &<br/><em>operations.</em></h2></div><p>A team with different responsibilities, working together to guide the company and its departments.</p></div>
-        <div className="people-grid">{data.leadership.map((p,i)=><div className="person" key={p.name}><div className="person-number">0{i+1}</div><div><h3>{p.name}</h3><p>{p.role}</p></div><span className="person-arrow">↗</span></div>)}</div>
+        <div className="people-grid">{data.leadership.map((p,i)=><div className="person" key={p.name}><div className="person-number">0{i+1}</div><div><h3>{p.name}</h3><p>{p.role}</p></div><span className="person-arrow">â†—</span></div>)}</div>
       </div></section>
 
       <section className="records section" id="records"><div className="container records-grid">
-        <div className="records-copy"><div className="kicker">04 / SNOWFLAKE MUSIC</div><div className="label-pill"><Music2 size={14}/> THE RECORD LABEL</div><h2>Sound has<br/>a <em>home.</em></h2><h3>{data.label}</h3><p>Snowflake Music is the company's music division, with Snowflake Records as its record label — supporting artists and bringing creative work to audiences.</p><a href="#contact" className="button button-light">Work with the label <ArrowUpRight size={17}/></a></div>
-        <div className="artist-panel"><div className="artist-panel-top"><span>ON THE ROSTER</span><span>SNOWFLAKE RECORDS / 001</span></div><div className="group-name">{data.group.name}<span>®</span></div><p className="group-desc">{data.group.description}</p><div className="artist-list">{data.group.artists.map((a,i)=><div className="artist" key={a}><span className="artist-index">0{i+1}</span><strong>{a}</strong><span className="artist-type">ARTIST</span></div>)}</div><div className="roster-foot"><span><Users size={15}/> FOUR ARTISTS</span><span>WATER BENDERS</span></div></div>
+        <div className="records-copy"><div className="kicker">04 / SNOWFLAKE MUSIC</div><div className="label-pill"><Music2 size={14}/> THE RECORD LABEL</div><h2>Sound has<br/>a <em>home.</em></h2><h3>{data.label}</h3><p>Snowflake Music is the company's music division, with Snowflake Records as its record label â€” supporting artists and bringing creative work to audiences.</p><a href="#contact" className="button button-light">Work with the label <ArrowUpRight size={17}/></a></div>
+        <div className="artist-panel"><div className="artist-panel-top"><span>ON THE ROSTER</span><span>SNOWFLAKE RECORDS / 001</span></div><div className="group-name">{data.group.name}<span>Â®</span></div><p className="group-desc">{data.group.description}</p><div className="artist-list">{data.group.artists.map((a,i)=><div className="artist" key={a}><span className="artist-index">0{i+1}</span><strong>{a}</strong><span className="artist-type">ARTIST</span></div>)}</div><div className="roster-foot"><span><Users size={15}/> FOUR ARTISTS</span><span>WATER BENDERS</span></div></div>
       </div></section>
 
-      <section className="contact section" id="contact"><div className="container contact-grid">
-        <div><div className="kicker">05 / START A CONVERSATION</div><h2>Let's make<br/><em>something happen.</em></h2><p className="contact-copy">For partnerships, enquiries, collaborations or general information, send the Snowflake team a message.</p><div className="contact-note"><span className="note-dot"></span> Your message goes to the Snowflake enquiry desk.</div></div>
-        <form className="contact-form" onSubmit={submit}>
-          <label>Your name<input required value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="Full name"/></label>
-          <label>Email address<input required type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} placeholder="you@example.com"/></label>
-          <label>Department<select value={form.department} onChange={e=>setForm({...form,department:e.target.value})}><option value="">Select a department</option><option>Snowflake Tech</option><option>Snowflake Football</option><option>Snowflake Music</option><option>General</option></select></label>
-          <label>Message<textarea required minLength="10" rows="4" value={form.message} onChange={e=>setForm({...form,message:e.target.value})} placeholder="Tell us what you have in mind..."/></label>
-          <button className="button button-light submit" disabled={sending}>{sending?'Sending...':'Send enquiry'} <Send size={16}/></button>
-          {status&&<p className="form-status" role="status">{status}</p>}
-        </form>
-      </div></section>
+      <section className="contact section" id="contact">
+        <div className="container contact-grid">
+          <div className="contact-details">
+            <div className="kicker">05 / START A CONVERSATION</div>
+            <h2>Let's make<br/><em>something happen.</em></h2>
+            <p className="contact-copy">
+              For partnerships, enquiries, collaborations or general information,
+              get in touch with the Snowflake team.
+            </p>
+
+            <div className="contact-info">
+              <a className="contact-item" href="tel:+254797300631">
+                <span className="contact-item-label">CALL US</span>
+                <strong>0797 300 631</strong>
+                <span className="contact-item-action">Tap to call</span>
+              </a>
+
+              <a className="contact-item" href="mailto:snowflake102k@gmail.com">
+                <span className="contact-item-label">EMAIL US</span>
+                <strong>snowflake102k@gmail.com</strong>
+                <span className="contact-item-action">Send an email</span>
+              </a>
+
+              <a className="contact-item" href="https://wa.me/254797300631" target="_blank" rel="noreferrer">
+                <span className="contact-item-label">WHATSAPP</span>
+                <strong>Chat with Snowflake</strong>
+                <span className="contact-item-action">Start a conversation</span>
+              </a>
+
+              <a className="contact-item" href="https://www.google.com/maps/search/?api=1&query=Athi+River%2C+Kenya" target="_blank" rel="noreferrer">
+                <span className="contact-item-label">OUR LOCATION</span>
+                <strong>Athi River, Kenya</strong>
+                <span className="contact-item-action">View on Google Maps</span>
+              </a>
+            </div>
+
+            <div className="contact-note">
+              <span className="note-dot"></span>
+              Your message goes to the Snowflake enquiry desk.
+            </div>
+          </div>
+
+          <form className="contact-form" onSubmit={submit}>
+            <label>
+              Your name
+              <input required value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="Full name"/>
+            </label>
+
+            <label>
+              Email address
+              <input required type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} placeholder="you@example.com"/>
+            </label>
+
+            <label>
+              Department
+              <select value={form.department} onChange={e=>setForm({...form,department:e.target.value})}>
+                <option value="">Select a department</option>
+                <option>Snowflake Tech</option>
+                <option>Snowflake Football</option>
+                <option>Snowflake Music</option>
+                <option>General</option>
+              </select>
+            </label>
+
+            <label>
+              Message
+              <textarea required minLength="10" rows="4" value={form.message} onChange={e=>setForm({...form,message:e.target.value})} placeholder="Tell us what you have in mind..."/>
+            </label>
+
+            <button className="button button-light submit" disabled={sending}>
+              {sending?'Sending...':'Send enquiry'} <Send size={16}/>
+            </button>
+
+            {status&&<p className="form-status" role="status">{status}</p>}
+          </form>
+        </div>
+      </section>
     </main>
-    <footer><div className="container footer-main"><a className="brand" href="#home"><span className="brand-mark"><Snowflake size={20}/></span><span>SNOWFLAKE<span className="brand-dot">.</span></span></a><p>Built on talent. Driven by creativity.</p><a href="#home" className="back-top">BACK TO TOP ↑</a></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} Snowflake. All rights reserved.</span><span>TECH · FOOTBALL · MUSIC</span></div></footer>
+    <footer><div className="container footer-main"><a className="brand" href="#home"><span className="brand-mark"><Snowflake size={20}/></span><span>SNOWFLAKE<span className="brand-dot">.</span></span></a><p>Built on talent. Driven by creativity.</p><a href="#home" className="back-top">BACK TO TOP â†‘</a></div><div className="container footer-bottom"><span>Â© {new Date().getFullYear()} Snowflake. All rights reserved.</span><span>TECH Â· FOOTBALL Â· MUSIC</span></div></footer>
   </div>
 }
 export default App;
